@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oráculo · Mensaje místico del día · Luna Nera Shop</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #fbbf24;
+      --accent-soft: rgba(251,191,36,0.2);
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background:
+        radial-gradient(circle at top, #1f2937 0, #020617 55%),
+        radial-gradient(circle at bottom, #0b1120 0, #020617 60%);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 650px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    h1 {
+      color: #f9fafb;
+      font-size: 26px;
+      margin: 0 0 4px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand {
+      font-size: 12px;
+      color: #9ca3af;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .lead {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #9fb0c6;
+    }
+    .card-main {
+      margin-top: 18px;
+      border-radius: 20px;
+      padding: 18px 18px 20px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(251,191,36,0.08), transparent 55%),
+        radial-gradient(circle at 100% 120%, rgba(56,189,248,0.12), #020617);
+      border: 1px solid rgba(148,163,184,0.55);
+      box-shadow: 0 28px 60px rgba(15,23,42,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .halo {
+      position: absolute;
+      inset: -20%;
+      opacity: 0.22;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(251,191,36,0.55), transparent 58%),
+        radial-gradient(circle at 80% 120%, rgba(56,189,248,0.4), transparent 70%);
+      pointer-events: none;
+    }
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+    .orb {
+      width: 80px;
+      height: 80px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 0%, #facc15, #f97316 52%, #1f2937 100%);
+      box-shadow: 0 0 35px rgba(251,191,36,0.9);
+      border: 1px solid rgba(248,250,252,0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 20%;
+      border-radius: 999px;
+      border: 1px dashed rgba(15,23,42,0.5);
+    }
+    .orb span {
+      font-size: 40px;
+      transform: translateY(-2px);
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #e5e7eb;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 6px;
+    }
+    .title {
+      text-align: center;
+      font-size: 19px;
+      color: #f9fafb;
+      margin-bottom: 10px;
+    }
+    .body {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+    }
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #9ca3af;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .affirm {
+      font-size: 13px;
+      color: #fef9c3;
+      background: rgba(250, 204, 21, 0.08);
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      font-style: italic;
+    }
+    .ritual {
+      font-size: 13px;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 12px;
+      padding: 8px 10px;
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      border: 1px solid rgba(148,163,184,0.8);
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+      transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+    }
+    .btn:hover {
+      background: rgba(15,23,42,1);
+      border-color: rgba(251,191,36,0.9);
+      transform: translateY(-1px);
+    }
+    .btn-main {
+      border-color: rgba(251,191,36,0.9);
+      background: radial-gradient(circle at 20% 0%, rgba(251,191,36,0.2), rgba(15,23,42,0.95));
+    }
+    .btn span.icon {
+      font-size: 16px;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #9ca3af;
+      text-align: center;
+    }
+    footer {
+      color: #64748b;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Luna Nera Shop · Oráculo</div>
+      <h1>Mensaje místico del día</h1>
+      <p class="lead">
+        Respira, céntrate y permite que el oráculo te muestre la energía que te acompaña hoy.
+      </p>
+    </header>
+
+    <section class="card-main">
+      <div class="halo"></div>
+      <div class="content">
+        <div class="orb" id="orb-icon">
+          <span>✨</span>
+        </div>
+        <div class="subtitle">Tu mensaje para hoy</div>
+        <div class="title" id="msg-title">Pulsa para recibir tu mensaje</div>
+        <p class="body" id="msg-body">
+          Coloca una mano en el corazón y otra en el vientre. Haz tres respiraciones profundas y, cuando te sientas preparada, pulsa el botón de abajo para revelar tu mensaje místico para el día de hoy.
+        </p>
+
+        <div class="section-label">Afirmación</div>
+        <div class="affirm" id="msg-affirm">
+          «Estoy abierta a recibir guía amorosa y sabia. La vida me habla y hoy elijo escuchar.»
+        </div>
+
+        <div class="section-label">Pequeño ritual</div>
+        <div class="ritual" id="msg-ritual">
+          Cierra los ojos unos segundos y visualiza una suave luz dorada rodeándote. Imagina que esa luz limpia suavemente tu campo energético y deja solo lo que nutre tu alma.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-main" id="btn-today">
+            <span class="icon">🔮</span>
+            <span>Recibir mensaje de hoy</span>
+          </button>
+          <button class="btn" id="btn-random">
+            <span class="icon">🎲</span>
+            <span>Explorar otro mensaje</span>
+          </button>
+        </div>
+
+        <div class="note">
+          El botón morado te muestra siempre el mensaje del día. El botón con el dado te permite curiosear otros mensajes si lo deseas.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © Luna Nera Shop · Oráculo místico
+    </footer>
+  </div>
+
+  <script>
+    const MESSAGES = [
+      {
+        icon: "🌙",
+        title: "Descanso del alma",
+        body: "Hoy tu alma te susurra que aflojes un poco el ritmo. No todo tiene que resolverse ahora. Permítete hacer menos y sentir más. El silencio también es una respuesta sagrada.",
+        affirm: "«Puedo bajar el ritmo sin perder nada. El descanso también es productivo para mi alma.»",
+        ritual: "Antes de dormir, apaga las luces y quédate un minuto en silencio. Visualiza cómo tu mente se apaga como si fuera un interruptor y tu cuerpo entra en modo descanso profundo."
+      },
+      {
+        icon: "☀️",
+        title: "Brillar sin pedir permiso",
+        body: "Hoy la vida te invita a ocupar espacio. Tu luz no molesta, inspira. Mostrarte tal como eres es un acto de magia y de honestidad contigo misma.",
+        affirm: "«Merezco ser vista tal y como soy. Mi luz tiene un lugar en el mundo.»",
+        ritual: "Mírate en el espejo, sonríe suavemente y reconoce en voz alta al menos una cualidad que te guste de ti. Siente cómo esa cualidad se expande desde tu pecho."
+      },
+      {
+        icon: "✨",
+        title: "Confía en los pequeños milagros",
+        body: "Puede que hoy la magia se presente en forma de detalles pequeños: una frase, una canción, una sincronía. Estás siendo guiada incluso cuando parece que no pasa nada.",
+        affirm: "«Estoy abierta a los pequeños milagros cotidianos. La vida conspira a mi favor.»",
+        ritual: "Durante el día, toma nota (mental o escrita) de tres pequeñas “casualidades” que te hagan sonreír. Agradece cada una como si fuera un guiño del universo."
+      },
+      {
+        icon: "🔥",
+        title: "Encender tu propio fuego",
+        body: "Hoy tu energía interna pide movimiento. Hay algo que deseas hacer desde hace tiempo y has ido posponiendo. Dar un pequeño paso será suficiente para avivar tu fuego.",
+        affirm: "«Honro mis deseos y doy un paso, aunque sea pequeño, hacia lo que quiero.»",
+        ritual: "Enciende una vela y piensa en ese proyecto o idea. Di en voz alta cuál será tu siguiente paso concreto. Después, hazlo antes de que acabe el día."
+      },
+      {
+        icon: "💧",
+        title: "Dejar caer lo que pesa",
+        body: "Estás lista para liberar una emoción, recuerdo o expectativa que ya cumplió su función. Soltar no significa olvidar, significa caminar más ligera.",
+        affirm: "«Suelto con amor lo que ya no me sostiene. Me permito avanzar más ligera.»",
+        ritual: "Escribe en un papel aquello que quieres soltar. Rasga el papel en trozos pequeños y tíralos a la basura o recíclalos, visualizando cómo se disuelve ese peso."
+      },
+      {
+        icon: "🕯️",
+        title: "Iluminar lo que estaba oculto",
+        body: "Hoy se aclara algo que no entendías del todo. Una parte de ti ya conoce la respuesta, solo necesitabas silenciar el ruido externo para escucharla.",
+        affirm: "«Respeto mi intuición. La claridad nace dentro de mí.»",
+        ritual: "Apaga un momento el móvil y coloca una vela delante de ti. Respira tres veces y pregúntate en silencio: «¿Qué necesito saber realmente?». Observa la primera idea que aparezca."
+      },
+      {
+        icon: "🌌",
+        title: "Recordar que eres infinita",
+        body: "No estás limitada por tu pasado. Cada día es un nuevo portal para elegir distinto. Hoy el oráculo te recuerda que eres mucho más grande que tus miedos.",
+        affirm: "«No estoy definida por lo que fui, sino por lo que elijo ser hoy.»",
+        ritual: "Mira unos segundos el cielo (de día o de noche) y visualiza que tu energía se expande más allá de tus preocupaciones. Respira profundamente y siente ese espacio interno."
+      },
+      {
+        icon: "🌿",
+        title: "Enraizar para florecer",
+        body: "Antes de crecer hacia afuera, necesitas sentirte sostenida por dentro. Hoy tu cuerpo te pide presencia, tierra, cosas simples y reales.",
+        affirm: "«Estoy aquí y ahora. Tengo permiso para sentirme segura en mi propio cuerpo.»",
+        ritual: "Ponte de pie descalza (si puedes) y siente el contacto con el suelo. Imagina raíces de luz bajando desde tus pies hacia la tierra. Quédate ahí al menos 30 segundos respirando."
+      },
+      {
+        icon: "🔮",
+        title: "La intuición susurra",
+        body: "Esa sensación que llevas días notando no es casualidad. Hoy el oráculo te invita a confiar en esa voz interna suave pero clara que te está guiando.",
+        affirm: "«Mi intuición es una aliada sabia. Puedo apoyarme en ella.»",
+        ritual: "Piensa en una decisión que tengas pendiente. Coloca tu mano sobre el corazón y pregúntate: «¿Qué opción me da más paz?». Valora esa respuesta como un consejo importante."
+      },
+      {
+        icon: "🌈",
+        title: "Abrir espacio a lo nuevo",
+        body: "Para que algo nuevo entre, algo tiene que reacomodarse. Hoy es un buen día para ordenar, limpiar, tirar o regalar aquello que ya no vibra contigo.",
+        affirm: "«Hago espacio en mi vida para nuevas bendiciones.»",
+        ritual: "Elige una pequeña zona (un cajón, una estantería) y retira al menos 3 cosas que ya no usas. Mientras lo haces, repite: «Dejo ir lo viejo y doy la bienvenida a lo nuevo»."
+      },
+      {
+        icon: "⭐",
+        title: "Celebrar tu propio camino",
+        body: "Quizá no estás donde imaginabas, pero has avanzado mucho más de lo que crees. Hoy el oráculo te invita a honrar tus logros, incluso los silenciosos.",
+        affirm: "«Reconozco todo lo que ya he logrado. Estoy más lejos de lo que creo.»",
+        ritual: "Escribe una lista con 5 cosas de las que te sientas orgullosa de este año. Léela en voz alta y colócala en un lugar visible al menos un día."
+      },
+      {
+        icon: "🪽",
+        title: "Sostenerte con más ternura",
+        body: "La autoexigencia te ha protegido, pero hoy puedes elegir hablarte con más suavidad. Eres humana, y eso también es sagrado.",
+        affirm: "«Me trato con cariño incluso cuando me equivoco.»",
+        ritual: "Cada vez que notes un pensamiento crítico hacia ti, respóndete mentalmente: «Estoy haciendo lo mejor que puedo con lo que sé y lo que tengo»."
+      },
+      {
+        icon: "🎇",
+        title: "Encender la chispa de la ilusión",
+        body: "Hoy es buen día para volver a entusiasmarte con algo sencillo: un plan, una idea creativa, un pequeño ritual. Tu niña interior desea jugar un poco.",
+        affirm: "«Me permito ilusionarme de nuevo, aunque no tenga todas las garantías.»",
+        ritual: "Piensa en una pequeña actividad que te haga ilusión (aunque sea simple) y agenda un ratito en el día para hacerla. Trátalo como una cita sagrada contigo."
+      }
+    ];
+
+    function getDayIndex() {
+      const today = new Date();
+      const yearStart = new Date(today.getFullYear(), 0, 0);
+      const diff = today - yearStart;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayOfYear = Math.floor(diff / oneDay);
+      return dayOfYear % MESSAGES.length;
+    }
+
+    function renderMessage(msg) {
+      const orbIcon = document.getElementById("orb-icon").querySelector("span");
+      const titleEl = document.getElementById("msg-title");
+      const bodyEl = document.getElementById("msg-body");
+      const affirmEl = document.getElementById("msg-affirm");
+      const ritualEl = document.getElementById("msg-ritual");
+
+      orbIcon.textContent = msg.icon;
+      titleEl.textContent = msg.title;
+      bodyEl.textContent = msg.body;
+      affirmEl.textContent = "«" + msg.affirm.replace(/^«|»$/g, "") + "»";
+      ritualEl.textContent = msg.ritual;
+    }
+
+    document.getElementById("btn-today").addEventListener("click", () => {
+      const idx = getDayIndex();
+      renderMessage(MESSAGES[idx]);
+    });
+
+    document.getElementById("btn-random").addEventListener("click", () => {
+      const idx = Math.floor(Math.random() * MESSAGES.length);
+      renderMessage(MESSAGES[idx]);
+    });
+  </script>
+</body>
+</html>
